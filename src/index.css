@@ -1,0 +1,162 @@
+/* Outfit, self-hosted as STATIC instances with overlapping contours removed
+   (fontTools instancer --remove-overlaps). The variable Google Fonts build drew
+   internal lines inside outlined (-webkit-text-stroke) text. */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('./assets/fonts/Outfit-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/Outfit-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/Outfit-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/Outfit-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/Outfit-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/Outfit-800.woff2') format('woff2');
+}
+
+:root {
+  --primary: #111a21;
+  --secondary: #7d6141;
+  --accent: #a5835a;
+  --bright: #c9a77a;
+  --bg: #faf8f4;
+  --white: #ffffff;
+  --text: #111a21;
+  --muted: #64748b;
+  --border: #e6dfd4;
+  --tint: #f3efe8;
+  --success: #15803d;
+  --error: #c62828;
+
+  --grad-primary: linear-gradient(135deg, #111a21 0%, #7d6141 50%, #c9a77a 100%);
+  --grad-soft: linear-gradient(135deg, #f3efe8 0%, #faf8f4 100%);
+  --grad-text: linear-gradient(90deg, #7d6141 0%, #c9a77a 100%);
+
+  --font: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 2px 8px rgba(17, 26, 33, 0.06);
+  --shadow: 0 12px 32px -12px rgba(17, 26, 33, 0.18);
+  --shadow-lg: 0 30px 60px -20px rgba(17, 26, 33, 0.28);
+
+  --container: 1200px;
+  --header-h: 116px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: 'Outfit', 'Manrope', system-ui, sans-serif;
+  text-wrap: balance; /* avoids single-word last lines in headings */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

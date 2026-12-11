@@ -1,0 +1,199 @@
+/* ---------- Inner page hero ---------- */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 72px) 0 80px;
+  color: var(--white);
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, rgba(12, 12, 13, 0.94) 0%, rgba(12, 12, 13, 0.72) 50%, rgba(12, 12, 13, 0.35) 100%),
+    var(--hero-image);
+  background-color: #0c0c0d;
+  background-position: center, right center;
+  background-size: cover, cover;
+}
+
+/* thin bronze rule along the bottom of every inner page banner */
+.page-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--bright) 40%, transparent);
+}
+
+.page-hero__inner {
+  position: relative;
+  max-width: var(--container);
+  z-index: 1;
+}
+
+.page-hero__copy {
+  max-width: 760px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--white);
+  text-shadow: 0 1px 8px rgba(0,0,0, 0.7);
+}
+
+.breadcrumb a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current] {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.page-hero__title {
+  margin-top: 16px;
+  max-width: 820px;
+  font-size: clamp(2.3rem, 1.6rem + 3vw, 3.8rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 12px rgba(0,0,0, 0.65);
+}
+
+.page-hero__subtitle {
+  margin-top: 16px;
+  max-width: 640px;
+  font-size: 1.15rem;
+  color: var(--white);
+  text-shadow: 0 1px 8px rgba(0,0,0, 0.7);
+}
+
+/* ---------- About page pillars ---------- */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pillar {
+  padding: 34px 30px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.pillar__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  color: var(--white);
+  background: var(--grad-primary);
+}
+
+.pillar__title {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.pillar__text {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* ---------- Policy pages ---------- */
+.policy {
+  max-width: 780px;
+  display: grid;
+  gap: 32px;
+}
+
+.policy__block h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.policy__block p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* ---------- 404 ---------- */
+.notfound {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 100px) 0 120px;
+  text-align: center;
+  color: var(--white);
+}
+
+.notfound::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12px;
+  background-image: linear-gradient(rgba(12, 12, 13, 0.75), rgba(12, 12, 13, 0.75)), var(--hero-image);
+  background-position: center;
+  background-size: cover;
+  filter: blur(10px);
+  transform: scale(1.03);
+}
+
+.notfound__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.notfound__code {
+  font-size: clamp(5rem, 3rem + 8vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.notfound h1 {
+  font-size: 2rem;
+  color: var(--white);
+  text-shadow: 0 2px 12px rgba(0,0,0, 0.65);
+}
+
+.notfound p {
+  color: var(--white);
+  text-shadow: 0 1px 8px rgba(0,0,0, 0.7);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-hero {
+    padding: calc(var(--header-h) + 44px) 0 60px;
+  }
+  .page-hero__subtitle {
+    font-size: 1.02rem;
+  }
+}

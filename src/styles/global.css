@@ -1,0 +1,439 @@
+/* =====================================================
+   GLOBAL / BASE STYLES - Senela bronze & charcoal theme
+   (colors taken from the Senela Digital logo)
+   The :root block below is the single source of truth for
+   the site's colors. If you already have a :root block,
+   replace it with this one and keep your own values for
+   --container, --header-h, --ease, --radius-* if different.
+   ===================================================== */
+:root {
+  /* Brand colors */
+  --primary: #8a6a45;   /* deep bronze */
+  --secondary: #5c4630; /* dark bronze */
+  --bright: #c9a77a;    /* light bronze */
+  --accent: #a5835a;    /* logo bronze - CTAs & highlights */
+
+  /* Neutrals */
+  --text: #111a21;
+  --muted: #5b6168;
+  --bg: #faf8f4;
+  --tint: #f3efe8;      /* tinted section background */
+  --white: #ffffff;
+  --border: #e6dfd4;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #8a6a45, #c9a77a);
+  --grad-text: linear-gradient(90deg, #8a6a45, #c9a77a);
+  --grad-soft: linear-gradient(160deg, #f3efe8 0%, #faf8f4 100%);
+  --grad-cta: linear-gradient(135deg, #7d6141, #a5835a, #b8956a);
+  --hero-image: url('../assets/images/page-hero.webp');
+
+  /* Layout & effects */
+  --container: 1200px;
+  --header-h: 124px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-sm: 0 2px 8px -2px rgba(60, 45, 28, 0.12);
+  --shadow: 0 12px 30px -12px rgba(60, 45, 28, 0.28);
+  --shadow-lg: 0 30px 60px -20px rgba(60, 45, 28, 0.4);
+}
+
+/* ---------- Layout ---------- */
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 104px 0;
+  position: relative;
+}
+
+.section--tint {
+  background: var(--tint);
+}
+
+.section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+
+main {
+  outline: none;
+}
+
+/* ---------- Section heading ---------- */
+.section-heading {
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+
+.section-heading--center {
+  text-align: center;
+}
+
+.section-heading--left {
+  margin-left: 0;
+  text-align: left;
+}
+
+.section-heading__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary); /* teal text = better contrast than amber on white */
+  margin-bottom: 14px;
+}
+
+.section-heading__kicker::before {
+  content: '';
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.section-heading__title {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.section-heading__subtitle {
+  margin-top: 16px;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.section-heading--light .section-heading__title {
+  color: var(--white);
+}
+.section-heading--light .section-heading__subtitle {
+  color: rgba(255,255,255, 0.78);
+}
+.section-heading--light .section-heading__kicker {
+  color: #e3cba4;
+}
+
+.text-gradient {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s, color 0.25s,
+    border-color 0.25s;
+}
+
+.btn svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.btn:hover svg:last-child {
+  transform: translateX(3px);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+}
+
+.btn--sm {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+}
+
+.btn--lg {
+  padding: 16px 30px;
+  font-size: 1rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Main call to action: amber with dark text */
+.btn--primary {
+  color: #fff;
+  background: var(--grad-cta);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  box-shadow: 0 10px 24px -10px rgba(165, 131, 90, 0.7);
+}
+
+.btn--primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgba(165, 131, 90, 0.75);
+}
+
+.btn--ghost {
+  color: var(--primary);
+  background: var(--white);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--ghost:hover {
+  border-color: var(--bright);
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  color: var(--secondary);
+  border-color: var(--secondary);
+  background: transparent;
+}
+
+.btn--outline:hover {
+  color: var(--white);
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.btn--text {
+  padding-left: 6px;
+  padding-right: 6px;
+  color: var(--secondary);
+  background: none;
+}
+
+.btn--text:hover {
+  color: var(--primary);
+}
+
+.btn--white {
+  color: var(--primary);
+  background: var(--white);
+}
+
+.btn--white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(0,0,0, 0.35);
+}
+
+.btn--glass {
+  color: var(--white);
+  background: rgba(255,255,255, 0.12);
+  border-color: rgba(255,255,255, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.btn--glass:hover {
+  background: rgba(255,255,255, 0.22);
+  transform: translateY(-2px);
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.logo__mark {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px -8px rgba(60, 45, 28, 0.6);
+  filter: contrast(1.2) saturate(1.1);
+}
+
+.logo--mark-only .logo__mark {
+  width: auto;
+  height: 52px;
+  max-height: none;
+  object-fit: contain;
+  filter: none;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  box-shadow: none;
+  /* border:2px solid red ; */
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo__name {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}
+
+.logo__sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--bright);
+  margin-top: 3px;
+}
+
+.logo--light .logo__name {
+  color: var(--white);
+}
+
+.logo--light .logo__sub {
+  color: #e3cba4;
+}
+
+/* ---------- Social links ---------- */
+.social-links {
+  display: flex;
+  gap: 10px;
+}
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--white);
+  border: 1px solid var(--border);
+  transition: transform 0.25s var(--ease), background 0.25s, color 0.25s;
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+  color: var(--white);
+  background: var(--secondary);
+}
+
+/* ---------- Utilities ---------- */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page-loader {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+}
+
+.page-loader__spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid var(--tint);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .section {
+    padding: 88px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+  .btn {
+    min-height: 44px;
+    width: auto;
+    max-width: 100%;
+    padding: 11px 12px;
+    font-size: 0.9rem;
+  }
+  .btn--lg {
+    padding: 11px 14px;
+    font-size: 0.92rem;
+  }
+  .btn--sm {
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+  .btn--block {
+    width: auto;
+  }
+  .section {
+    padding: 72px 0;
+  }
+  .section-heading {
+    margin-bottom: 40px;
+  }
+  .section-heading__subtitle {
+    font-size: 1.02rem;
+  }
+  .section-cta .btn {
+    width: auto;
+  }
+}

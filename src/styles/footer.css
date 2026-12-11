@@ -1,0 +1,224 @@
+/* =====================================================
+   FOOTER - Senela bronze & charcoal theme
+   Uses the variables from global.css :root
+   ===================================================== */
+
+.footer {
+  color: rgba(255,255,255, 0.75);
+  background: #0c0c0d; /* brand charcoal */
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--bright), var(--accent));
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.1fr 1.1fr;
+  gap: 48px;
+  padding-top: 80px;
+  padding-bottom: 56px;
+}
+
+.footer__brand > p {
+  margin-top: 0;
+  max-width: 320px;
+}
+
+.footer__logo {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.footer__logo img {
+  display: block;
+  width: 200px;
+  height: auto;
+}
+
+.footer__cta {
+  align-self: start;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(165, 131, 90, 0.18), rgba(165, 131, 90, 0.04));
+  border: 1px solid rgba(165, 131, 90, 0.3);
+}
+
+.footer__cta p {
+  margin: 0 0 20px;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.footer__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: background 0.3s, transform 0.3s var(--ease);
+}
+
+.footer__cta-btn:hover {
+  background: var(--bright);
+  color: #0c0c0d;
+  transform: translateY(-2px);
+}
+
+.footer__cta-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e3cba4;
+}
+
+.footer__cta-link:hover { color: #fff; }
+
+.footer__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 340px;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.footer__address svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: #e3cba4;
+}
+
+.footer__address address {
+  font-style: normal;
+}
+
+.footer__contact {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.footer__contact li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__contact svg {
+  color: #e3cba4;
+}
+
+.footer__contact a:hover {
+  color: var(--white);
+}
+
+.social-links--footer a {
+  color: var(--white);
+  background: rgba(255,255,255, 0.07);
+  border-color: rgba(255,255,255, 0.12);
+}
+
+.social-links--footer a:hover {
+  color: var(--text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.footer__heading {
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.footer__col ul {
+  display: grid;
+  gap: 10px;
+}
+
+.footer__col a {
+  display: inline-block;
+  font-size: 0.95rem;
+  transition: color 0.2s, transform 0.2s var(--ease);
+}
+
+.footer__col a:hover {
+  color: #e3cba4;
+  transform: translateX(4px);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255,255,255, 0.1);
+}
+
+.footer__bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  font-size: 0.88rem;
+}
+
+.footer__bottom ul {
+  display: flex;
+  gap: 22px;
+}
+
+.footer__bottom a:hover {
+  color: #e3cba4;
+}
+
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__cta {
+    grid-column: 1 / -1;
+  }
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .footer__bottom ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+  .footer__bottom-inner {
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 96px; /* room for floating buttons */
+  }
+}
